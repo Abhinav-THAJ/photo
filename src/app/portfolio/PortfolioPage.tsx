@@ -67,10 +67,10 @@ export default function PortfolioPage() {
       <section style={{ position: "relative", height: "70vh", background: "#0D0D0D", overflow: "hidden" }}>
         <Image src="/black_white_couple_1778094907581.png" alt="Portfolio hero — black and white wedding photography" fill priority style={{ objectFit: "cover", opacity: 0.45 }} sizes="100vw" />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(13,13,13,0.4), rgba(13,13,13,0.75))" }} />
-        <div style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 clamp(1.5rem,8vw,10rem) 6rem" }}>
+        <div className="section-padding" style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 clamp(1.5rem,8vw,10rem) 6rem" }}>
           {["The", "Portfolio."].map((line, i) => (
             <div key={i} className="text-reveal-wrapper">
-              <div className="portfolio-hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3.5rem,10vw,9rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, letterSpacing: "-0.02em", fontStyle: i === 1 ? "italic" : "normal" }}>
+              <div className="portfolio-hero-line hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3.5rem,10vw,9rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, letterSpacing: "-0.02em", fontStyle: i === 1 ? "italic" : "normal" }}>
                 {line}
               </div>
             </div>
@@ -82,21 +82,20 @@ export default function PortfolioPage() {
       </section>
 
       {/* FILTER TABS */}
-      <section style={{ background: "#FAF7F2", padding: "3rem clamp(1.5rem,5vw,6rem)", borderBottom: "1px solid rgba(201,169,110,0.2)", position: "sticky", top: "0", zIndex: 100 }}>
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
-          <span style={{ fontFamily: "Manrope, sans-serif", fontSize: "0.65rem", letterSpacing: "0.3em", textTransform: "uppercase", color: "#C9A96E", marginRight: "1rem" }}>Filter</span>
+      <section style={{ background: "#FAF7F2", padding: "2rem clamp(1rem,4vw,2rem)", borderBottom: "1px solid rgba(201,169,110,0.2)", position: "sticky", top: "0", zIndex: 100 }}>
+        <div style={{ display: "flex", gap: "0.8rem", flexWrap: "wrap", alignItems: "center", justifyContent: "center" }}>
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               style={{
                 fontFamily: "Manrope, sans-serif",
-                fontSize: "0.72rem",
+                fontSize: "0.65rem",
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
-                padding: "0.5rem 1.4rem",
+                padding: "0.6rem 1.2rem",
                 border: "1px solid",
-                borderColor: activeCategory === cat ? "#1C1C1E" : "rgba(28,28,30,0.2)",
+                borderColor: activeCategory === cat ? "#1C1C1E" : "rgba(28,28,30,0.15)",
                 background: activeCategory === cat ? "#1C1C1E" : "transparent",
                 color: activeCategory === cat ? "#FAF7F2" : "#5A5A5A",
                 cursor: "none",
@@ -106,14 +105,11 @@ export default function PortfolioPage() {
               {cat}
             </button>
           ))}
-          <span style={{ marginLeft: "auto", fontFamily: "Manrope, sans-serif", fontSize: "0.7rem", color: "#8B7355" }}>
-            {filtered.length} {filtered.length === 1 ? "image" : "images"}
-          </span>
         </div>
       </section>
 
       {/* MASONRY GALLERY */}
-      <section style={{ padding: "3rem clamp(1rem,3vw,2.5rem)", background: "#FAF7F2" }}>
+      <section className="section-padding" style={{ padding: "3rem clamp(1rem,3vw,2.5rem)", background: "#FAF7F2" }}>
         <div ref={gridRef} className="masonry-grid" style={{ columnGap: "0.75rem" }}>
           {filtered.map((img, i) => (
             <div
@@ -138,8 +134,6 @@ export default function PortfolioPage() {
                   display: "flex", alignItems: "flex-end", padding: "1.5rem",
                 }}
                 className="img-hover-overlay"
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0"; }}
               >
                 <div>
                   <p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.1rem", color: "#FAF7F2", fontStyle: "italic" }}>{img.alt}</p>
@@ -152,10 +146,10 @@ export default function PortfolioPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: "#1C1C1E", padding: "6rem clamp(1.5rem,8vw,12rem)", textAlign: "center" }}>
+      <section className="section-padding" style={{ background: "#1C1C1E", padding: "6rem clamp(1.5rem,8vw,12rem)", textAlign: "center" }}>
         <p style={{ fontFamily: "Manrope, sans-serif", fontSize: "0.65rem", letterSpacing: "0.4em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "2rem" }}>— Ready to Begin?</p>
-        <h2 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.5rem,6vw,5rem)", fontWeight: 300, color: "#FAF7F2", marginBottom: "2.5rem", lineHeight: 1.1 }}>
-          Your story deserves<br /><em style={{ fontStyle: "italic" }}>this kind of beauty.</em>
+        <h2 className="heading-display" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.5rem,6vw,5rem)", fontWeight: 300, color: "#FAF7F2", marginBottom: "2.5rem", lineHeight: 1.1 }}>
+          Your story deserves<br /><em className="heading-italic">this kind of beauty.</em>
         </h2>
         <Link href="/contact" className="btn-luxury btn-luxury-dark"><span>Book Your Session</span></Link>
       </section>

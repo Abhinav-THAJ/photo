@@ -69,11 +69,11 @@ export default function ServicesPage() {
       <section style={{ position: "relative", height: "100vh", background: "#0D0D0D", overflow: "hidden" }}>
         <Image src="/couple_sunset_1778094739139.png" alt="Luxury wedding photography — cinematic couple at sunset" fill priority style={{ objectFit: "cover", opacity: 0.6 }} sizes="100vw" />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.2) 60%, rgba(13,13,13,0.6) 100%)" }} />
-        <div style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 clamp(1.5rem,8vw,10rem)" }}>
+        <div className="section-padding" style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 clamp(1.5rem,8vw,10rem)" }}>
           <p className="section-label" style={{ color: "#C9A96E", marginBottom: "2rem" }}>Our Craft</p>
           {["Wedding", "Photography", "& Beyond."].map((line, i) => (
             <div key={i} className="text-reveal-wrapper">
-              <div className="services-hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3rem,9vw,8.5rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, letterSpacing: "-0.02em", fontStyle: i === 2 ? "italic" : "normal" }}>
+              <div className="services-hero-line hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3rem,9vw,8.5rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, letterSpacing: "-0.02em", fontStyle: i === 2 ? "italic" : "normal" }}>
                 {line}
               </div>
             </div>
@@ -83,7 +83,7 @@ export default function ServicesPage() {
           </p>
         </div>
         {/* Floating service pills */}
-        <div style={{ position: "absolute", bottom: "3rem", right: "clamp(1.5rem,6vw,6rem)", display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
+        <div className="hide-mobile" style={{ position: "absolute", bottom: "3rem", right: "clamp(1.5rem,6vw,6rem)", display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
           {["Weddings", "Birthdays", "Farewells", "Portfolios"].map((s) => (
             <span key={s} style={{ fontFamily: "Manrope, sans-serif", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", padding: "0.5rem 1.2rem", border: "1px solid rgba(201,169,110,0.4)", color: "rgba(250,247,242,0.7)" }}>
               {s}
@@ -93,8 +93,8 @@ export default function ServicesPage() {
       </section>
 
       {/* WEDDING PHOTOGRAPHY SECTION */}
-      <section style={{ background: "#FAF7F2", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "start", marginBottom: "6rem" }}>
+      <section className="section-padding" style={{ background: "#FAF7F2", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+        <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "start", marginBottom: "6rem" }}>
           <div>
             <p className="section-label" style={{ marginBottom: "2rem" }}>Signature Service</p>
             <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)", marginBottom: "2rem" }}>
@@ -114,16 +114,16 @@ export default function ServicesPage() {
               ))}
             </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+          <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
             <div className="img-hover-zoom" style={{ aspectRatio: "2/3", position: "relative" }}>
-              <Image src="/bridal_portrait_1778094702971.png" alt="Bridal portrait" fill style={{ objectFit: "cover" }} sizes="25vw" />
+              <Image src="/bridal_portrait_1778094702971.png" alt="Bridal portrait" fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 25vw" />
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginTop: "2rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <div className="img-hover-zoom" style={{ aspectRatio: "1/1", position: "relative" }}>
-                <Image src="/wedding_ceremony_1778094687126.png" alt="Wedding ceremony" fill style={{ objectFit: "cover" }} sizes="20vw" />
+                <Image src="/wedding_ceremony_1778094687126.png" alt="Wedding ceremony" fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 20vw" />
               </div>
               <div className="img-hover-zoom" style={{ aspectRatio: "1/1", position: "relative" }}>
-                <Image src="/wedding_details_1778094779844.png" alt="Wedding details" fill style={{ objectFit: "cover" }} sizes="20vw" />
+                <Image src="/wedding_details_1778094779844.png" alt="Wedding details" fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 20vw" />
               </div>
             </div>
           </div>
@@ -131,10 +131,10 @@ export default function ServicesPage() {
 
         {/* Packages */}
         <div style={{ marginTop: "3rem" }}>
-          <h3 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(1.8rem,3vw,2.5rem)", fontWeight: 300, marginBottom: "3rem", textAlign: "center" }}>
-            Wedding <em style={{ fontStyle: "italic", color: "#8B7355" }}>Packages</em>
+          <h3 className="heading-display" style={{ fontSize: "clamp(1.8rem,3vw,2.5rem)", fontWeight: 300, marginBottom: "3rem", textAlign: "center" }}>
+            Wedding <em className="heading-italic">Packages</em>
           </h3>
-          <div className="packages-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
+          <div className="packages-grid stack-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
             {weddingPackages.map((pkg) => (
               <div
                 key={pkg.name}
@@ -171,16 +171,16 @@ export default function ServicesPage() {
       </section>
 
       {/* OTHER SERVICES */}
-      <section style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+      <section className="section-padding" style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
         <div style={{ textAlign: "center", marginBottom: "5rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>Every Celebration</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)" }}>More Ways to <em className="heading-italic" style={{ color: "#8B7355" }}>Preserve the Magic</em></h2>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "5rem" }}>
           {otherServices.map((svc, i) => (
-            <div key={svc.title} className="other-svc-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center", direction: i % 2 === 1 ? "rtl" : "ltr" }}>
+            <div key={svc.title} className="other-svc-row stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center", direction: i % 2 === 1 ? "rtl" : "ltr" }}>
               <div className="img-hover-zoom" style={{ position: "relative", aspectRatio: "4/3", direction: "ltr" }}>
-                <Image src={svc.img} alt={svc.title} fill style={{ objectFit: "cover" }} sizes="50vw" />
+                <Image src={svc.img} alt={svc.title} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div style={{ direction: "ltr" }}>
                 <p style={{ fontFamily: "Manrope, sans-serif", fontSize: "0.65rem", letterSpacing: "0.3em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "1rem" }}>{svc.subtitle}</p>

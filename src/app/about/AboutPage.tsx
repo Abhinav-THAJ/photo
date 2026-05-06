@@ -64,11 +64,11 @@ export default function AboutPage() {
           sizes="100vw"
         />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(13,13,13,0.3), rgba(13,13,13,0.7))" }} />
-        <div style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 clamp(1.5rem,8vw,10rem) 8rem" }}>
+        <div className="section-padding" style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 clamp(1.5rem,8vw,10rem) 8rem" }}>
           <div className="about-hero-text">
             {["The Artist", "Behind", "The Lens."].map((line, i) => (
               <div key={i} className="text-reveal-wrapper">
-                <div style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3rem,9vw,8rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, letterSpacing: "-0.02em", fontStyle: i === 2 ? "italic" : "normal" }}>
+                <div className="hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3rem,9vw,8rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, letterSpacing: "-0.02em", fontStyle: i === 2 ? "italic" : "normal" }}>
                   {line}
                 </div>
               </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
       </section>
 
       {/* INTRO */}
-      <section style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "start" }}>
+      <section className="section-padding stack-mobile" style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "start" }}>
         <div>
           <p className="section-label" style={{ marginBottom: "2rem" }}>Who I Am</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2rem,4vw,3.5rem)", marginBottom: "2rem" }}>
@@ -96,10 +96,10 @@ export default function AboutPage() {
       </section>
 
       {/* PORTRAIT + PHILOSOPHY */}
-      <section style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "center" }}>
+      <section className="section-padding stack-mobile" style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "center" }} className="stack-mobile">
           <div className="img-hover-zoom" style={{ position: "relative", aspectRatio: "3/4" }}>
-            <Image src="/photographer_working_1778094814088.png" alt="Aanya at work — capturing a wedding ceremony" fill style={{ objectFit: "cover" }} sizes="50vw" />
+            <Image src="/photographer_working_1778094814088.png" alt="Aanya at work — capturing a wedding ceremony" fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
           </div>
           <div>
             <p className="section-label" style={{ marginBottom: "2rem" }}>My Philosophy</p>
@@ -117,12 +117,12 @@ export default function AboutPage() {
       </section>
 
       {/* VALUES */}
-      <section className="values-section" style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+      <section className="values-section section-padding" style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
         <div style={{ textAlign: "center", marginBottom: "4rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>Core Values</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)" }}>What Drives My Work</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "3rem" }}>
+        <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "3rem" }}>
           {values.map((v) => (
             <div key={v.title} className="value-card" style={{ padding: "2.5rem", border: "1px solid rgba(201,169,110,0.25)", opacity: 0 }}>
               <div style={{ fontSize: "1.5rem", color: "#C9A96E", marginBottom: "1.5rem" }}>{v.icon}</div>
@@ -134,7 +134,7 @@ export default function AboutPage() {
       </section>
 
       {/* TIMELINE */}
-      <section style={{ background: "#1C1C1E", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+      <section className="section-padding" style={{ background: "#1C1C1E", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
         <div style={{ textAlign: "center", marginBottom: "4rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem", color: "#C9A96E" }}>The Journey</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)", color: "#FAF7F2" }}>Years of <em className="heading-italic" style={{ color: "#C9A96E" }}>Artistry</em></h2>
@@ -153,7 +153,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", textAlign: "center" }}>
+      <section className="section-padding" style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", textAlign: "center" }}>
         <p className="section-label" style={{ justifyContent: "center", marginBottom: "2rem" }}>Ready?</p>
         <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)", marginBottom: "2.5rem" }}>
           Let&apos;s tell your <em className="heading-italic" style={{ color: "#8B7355" }}>story together.</em>

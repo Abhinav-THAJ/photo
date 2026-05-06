@@ -67,10 +67,10 @@ export default function ExperiencePage() {
       <section style={{ position: "relative", height: "80vh", background: "#0D0D0D", overflow: "hidden" }}>
         <Image src="/wedding_rituals_1778094892281.png" alt="Wedding rituals — the experience" fill priority style={{ objectFit: "cover", opacity: 0.45 }} sizes="100vw" />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(13,13,13,0.5), rgba(13,13,13,0.8))" }} />
-        <div style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 clamp(1.5rem,8vw,10rem) 6rem" }}>
+        <div className="section-padding" style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 clamp(1.5rem,8vw,10rem) 6rem" }}>
           {["The", "Experience."].map((line, i) => (
             <div key={i} className="text-reveal-wrapper">
-              <div className="exp-hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3.5rem,10vw,9rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, fontStyle: i === 1 ? "italic" : "normal" }}>
+              <div className="exp-hero-line hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3.5rem,10vw,9rem)", fontWeight: 300, color: "#FAF7F2", lineHeight: 1.0, fontStyle: i === 1 ? "italic" : "normal" }}>
                 {line}
               </div>
             </div>
@@ -82,14 +82,14 @@ export default function ExperiencePage() {
       </section>
 
       {/* PROCESS */}
-      <section style={{ background: "#FAF7F2", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+      <section className="section-padding" style={{ background: "#FAF7F2", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
         <div style={{ textAlign: "center", marginBottom: "5rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>How It Works</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)" }}>
             Your Journey <em className="heading-italic" style={{ color: "#8B7355" }}>With Me</em>
           </h2>
         </div>
-        <div ref={processRef} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: "3rem" }}>
+        <div ref={processRef} className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: "3rem" }}>
           {processSteps.map((step) => (
             <div key={step.num} className="process-step" style={{ opacity: 0 }}>
               <div style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "4rem", fontWeight: 300, color: "rgba(201,169,110,0.3)", lineHeight: 1, marginBottom: "1rem" }}>{step.num}</div>
@@ -112,7 +112,7 @@ export default function ExperiencePage() {
       </section>
 
       {/* FAQ */}
-      <section style={{ background: "#1C1C1E", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+      <section className="section-padding" style={{ background: "#1C1C1E", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
         <div style={{ textAlign: "center", marginBottom: "4rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem", color: "#C9A96E" }}>Questions</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)", color: "#FAF7F2" }}>
@@ -136,7 +136,7 @@ export default function ExperiencePage() {
                 <span style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.2rem", color: "#FAF7F2", fontWeight: 400 }}>{faq.q}</span>
                 <span style={{ color: "#C9A96E", fontSize: "1.3rem", transition: "transform 0.3s", transform: openFaq === i ? "rotate(45deg)" : "none", flexShrink: 0, marginLeft: "1rem" }}>+</span>
               </button>
-              <div style={{ maxHeight: openFaq === i ? "200px" : "0", overflow: "hidden", transition: "max-height 0.4s cubic-bezier(0.25,0.46,0.45,0.94)" }}>
+              <div style={{ maxHeight: openFaq === i ? "300px" : "0", overflow: "hidden", transition: "all 0.4s cubic-bezier(0.25,0.46,0.45,0.94)" }}>
                 <p style={{ fontFamily: "Manrope, sans-serif", fontSize: "0.88rem", lineHeight: 1.9, color: "rgba(250,247,242,0.6)", paddingBottom: "1.8rem" }}>{faq.a}</p>
               </div>
             </div>
@@ -145,14 +145,14 @@ export default function ExperiencePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+      <section className="section-padding" style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
         <div style={{ textAlign: "center", marginBottom: "4rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>Client Love</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)" }}>
             Words That <em className="heading-italic" style={{ color: "#8B7355" }}>Mean Everything</em>
           </h2>
         </div>
-        <div className="testimonials-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "3rem" }}>
+        <div className="testimonials-grid stack-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "3rem" }}>
           {testimonials.map((t, i) => (
             <div key={i} className="testimonial-card" style={{ opacity: 0, padding: "2.5rem", background: "#FAF7F2", borderTop: "3px solid #C9A96E" }}>
               <p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.4rem", fontStyle: "italic", lineHeight: 1.6, color: "#1C1C1E", marginBottom: "2rem" }}>&ldquo;{t.quote}&rdquo;</p>
@@ -164,10 +164,10 @@ export default function ExperiencePage() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: "#0D0D0D", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", textAlign: "center" }}>
+      <section className="section-padding" style={{ background: "#0D0D0D", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", textAlign: "center" }}>
         <p style={{ fontFamily: "Manrope, sans-serif", fontSize: "0.65rem", letterSpacing: "0.4em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "2rem" }}>— Start Your Journey</p>
-        <h2 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.5rem,6vw,5rem)", fontWeight: 300, color: "#FAF7F2", marginBottom: "2.5rem", lineHeight: 1.1 }}>
-          Ready to begin <em style={{ fontStyle: "italic" }}>something beautiful?</em>
+        <h2 className="heading-display" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.5rem,6vw,5rem)", fontWeight: 300, color: "#FAF7F2", marginBottom: "2.5rem", lineHeight: 1.1 }}>
+          Ready to begin <em className="heading-italic">something beautiful?</em>
         </h2>
         <Link href="/contact" className="btn-luxury btn-luxury-dark"><span>Book a Consultation</span></Link>
       </section>

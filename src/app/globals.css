@@ -190,6 +190,43 @@ body {
   width: 100%;
 }
 
+/* =================== UNIVERSAL RESPONSIVE UTILITIES =================== */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), 1fr);
+  gap: var(--gap, 2rem);
+}
+
+@media (min-width: 768px) {
+  .responsive-grid-2 { --cols: 2; }
+  .responsive-grid-3 { --cols: 3; }
+  .responsive-grid-4 { --cols: 4; }
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 4rem 1.5rem !important;
+  }
+  
+  .stack-mobile {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+  
+  .hide-mobile {
+    display: none !important;
+  }
+  
+  .heading-display {
+    font-size: clamp(2rem, 10vw, 3.5rem) !important;
+    line-height: 1.1 !important;
+  }
+  
+  .hero-line {
+    font-size: clamp(2.2rem, 12vw, 4.5rem) !important;
+  }
+}
+
 /* =================== NAVBAR RESPONSIVE FIX =================== */
 .nav-desktop-links {
   display: flex;

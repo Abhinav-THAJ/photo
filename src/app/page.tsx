@@ -176,7 +176,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== INTRO ===== */}
-      <section className="reveal-section" style={{ padding: "clamp(5rem,12vw,10rem) clamp(1.5rem,8vw,12rem)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "center" }}>
+      <section className="reveal-section section-padding stack-mobile" style={{ padding: "clamp(5rem,12vw,10rem) clamp(1.5rem,8vw,12rem)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "center" }}>
         <div>
           <p className="section-label" style={{ marginBottom: "2rem" }}>About the Artist</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4.5rem)", marginBottom: "2rem" }}>
@@ -189,13 +189,13 @@ export default function HomePage() {
           <Link href="/about" className="btn-luxury"><span>Discover My Story</span></Link>
         </div>
         <div className="img-hover-zoom" style={{ position: "relative", aspectRatio: "3/4", borderRadius: "2px" }}>
-          <Image src="/about_hero_1778094922076.png" alt="Aanya Mehta — Luxury Wedding Photographer" fill style={{ objectFit: "cover" }} sizes="50vw" />
+          <Image src="/about_hero_1778094922076.png" alt="Aanya Mehta — Luxury Wedding Photographer" fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
         </div>
       </section>
 
       {/* ===== STATS ===== */}
-      <section ref={statsRef} style={{ background: "#1C1C1E", padding: "5rem clamp(1.5rem,8vw,10rem)" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: "2rem", textAlign: "center" }}>
+      <section ref={statsRef} className="section-padding" style={{ background: "#1C1C1E", padding: "5rem clamp(1.5rem,8vw,10rem)" }}>
+        <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: "2rem", textAlign: "center" }}>
           {[
             { num: "320", suffix: "+", label: "Weddings Captured" },
             { num: "8", suffix: " yrs", label: "Of Artistry" },
@@ -213,7 +213,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== GALLERY GRID ===== */}
-      <section style={{ padding: "clamp(5rem,10vw,9rem) clamp(1rem,4vw,3rem)" }}>
+      <section className="section-padding" style={{ padding: "clamp(5rem,10vw,9rem) clamp(1rem,4vw,3rem)" }}>
         <div className="reveal-section" style={{ textAlign: "center", marginBottom: "4rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>Featured Work</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)" }}>
@@ -234,12 +234,12 @@ export default function HomePage() {
       </section>
 
       {/* ===== SERVICES ===== */}
-      <section style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,5vw,6rem)" }}>
+      <section className="section-padding" style={{ background: "#F5EFE6", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,5vw,6rem)" }}>
         <div className="reveal-section" style={{ marginBottom: "4rem" }}>
           <p className="section-label" style={{ marginBottom: "1.5rem" }}>What I Offer</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)" }}>Services</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: "2rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "2rem" }}>
           {services.map((svc, i) => (
             <Link key={i} href={svc.href} style={{ textDecoration: "none" }}>
               <div className="reveal-section img-hover-zoom" style={{ position: "relative", overflow: "hidden", aspectRatio: "3/4", borderRadius: "2px", cursor: "none" }}>
@@ -256,12 +256,12 @@ export default function HomePage() {
       </section>
 
       {/* ===== FEATURED STORY ===== */}
-      <section className="reveal-section" style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center" }}>
+      <section className="reveal-section section-padding stack-mobile" style={{ padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center" }}>
         <div style={{ position: "relative" }}>
           <div className="img-hover-zoom" style={{ aspectRatio: "4/5", position: "relative" }}>
-            <Image src="/couple_sunset_1778094739139.png" alt="Featured wedding story — sunset couple portrait" fill style={{ objectFit: "cover" }} sizes="50vw" />
+            <Image src="/couple_sunset_1778094739139.png" alt="Featured wedding story — sunset couple portrait" fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
           </div>
-          <div style={{ position: "absolute", bottom: "-2rem", right: "-2rem", background: "#1C1C1E", padding: "1.5rem 2rem", zIndex: 10 }}>
+          <div className="hide-mobile" style={{ position: "absolute", bottom: "-2rem", right: "-2rem", background: "#1C1C1E", padding: "1.5rem 2rem", zIndex: 10 }}>
             <p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.1rem", fontStyle: "italic", color: "#FAF7F2" }}>Priya &amp; Rohan</p>
             <p style={{ fontFamily: "Manrope, sans-serif", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#C9A96E", marginTop: "0.3rem" }}>Udaipur, 2024</p>
           </div>
@@ -280,14 +280,14 @@ export default function HomePage() {
       </section>
 
       {/* ===== TESTIMONIALS ===== */}
-      <section style={{ background: "#0D0D0D", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
+      <section className="section-padding" style={{ background: "#0D0D0D", padding: "clamp(5rem,10vw,9rem) clamp(1.5rem,8vw,12rem)" }}>
         <div className="reveal-section" style={{ textAlign: "center", marginBottom: "4rem" }}>
           <p className="section-label" style={{ justifyContent: "center", marginBottom: "1.5rem", color: "#C9A96E" }}>Kind Words</p>
           <h2 className="heading-display" style={{ fontSize: "clamp(2.5rem,5vw,4rem)", color: "#FAF7F2" }}>
             What Couples <em className="heading-italic" style={{ color: "#C9A96E" }}>Say</em>
           </h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "3rem" }}>
+        <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "3rem" }}>
           {testimonials.map((t, i) => (
             <div key={i} className="reveal-section" style={{ borderTop: "1px solid rgba(201,169,110,0.3)", paddingTop: "2rem" }}>
               <p className="testimonial-quote" style={{ color: "#FAF7F2", marginBottom: "2rem" }}>&ldquo;{t.quote}&rdquo;</p>

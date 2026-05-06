@@ -33,32 +33,32 @@ export default function ContactPage() {
   return (
     <>
       {/* SPLIT HERO */}
-      <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: "100vh" }}>
+      <section className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: "100vh" }}>
         {/* Left — Image */}
-        <div style={{ position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "relative", overflow: "hidden", minHeight: "40vh" }}>
           <Image
             src="/hero_couple_1778094669320.png"
             alt="Luxury Indian wedding couple — contact Aanya Mehta Photography"
             fill
             priority
             style={{ objectFit: "cover" }}
-            sizes="50vw"
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(13,13,13,0.2), rgba(13,13,13,0.5))" }} />
           {/* Overlay text */}
           <div style={{ position: "absolute", bottom: "3rem", left: "3rem", right: "3rem" }}>
-            <p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(1.5rem,3vw,2.5rem)", fontStyle: "italic", color: "#FAF7F2", lineHeight: 1.3 }}>
+            <p className="hide-mobile" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(1.5rem,3vw,2.5rem)", fontStyle: "italic", color: "#FAF7F2", lineHeight: 1.3 }}>
               &ldquo;Every love story begins with a conversation.&rdquo;
             </p>
           </div>
         </div>
 
         {/* Right — Form */}
-        <div style={{ background: "#FAF7F2", padding: "clamp(5rem,8vw,7rem) clamp(2rem,6vw,5rem)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div className="section-padding" style={{ background: "#FAF7F2", padding: "clamp(5rem,8vw,7rem) clamp(2rem,6vw,5rem)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <div style={{ marginBottom: "3rem" }}>
             {["Say", "Hello."].map((line, i) => (
               <div key={i} className="text-reveal-wrapper">
-                <div className="contact-hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3rem,6vw,5rem)", fontWeight: 300, color: "#1C1C1E", lineHeight: 1.0, fontStyle: i === 1 ? "italic" : "normal" }}>
+                <div className="contact-hero-line hero-line" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(3rem,6vw,5rem)", fontWeight: 300, color: "#1C1C1E", lineHeight: 1.0, fontStyle: i === 1 ? "italic" : "normal" }}>
                   {line}
                 </div>
               </div>
@@ -78,7 +78,7 @@ export default function ContactPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem" }}>
+              <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem" }}>
                 <div className="contact-form-field" style={{ opacity: 0 }}>
                   <label className="luxury-label" htmlFor="contact-name">Your Name</label>
                   <input id="contact-name" className="luxury-input" type="text" placeholder="Full Name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -88,7 +88,7 @@ export default function ContactPage() {
                   <input id="contact-email" className="luxury-input" type="email" placeholder="your@email.com" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                 </div>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem" }}>
+              <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem" }}>
                 <div className="contact-form-field" style={{ opacity: 0 }}>
                   <label className="luxury-label" htmlFor="contact-phone">Phone / WhatsApp</label>
                   <input id="contact-phone" className="luxury-input" type="tel" placeholder="+91 XXXXX XXXXX" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
@@ -125,7 +125,7 @@ export default function ContactPage() {
       </section>
 
       {/* CONTACT CARDS */}
-      <section style={{ background: "#1C1C1E", padding: "5rem clamp(1.5rem,8vw,12rem)" }}>
+      <section className="section-padding" style={{ background: "#1C1C1E", padding: "5rem clamp(1.5rem,8vw,12rem)" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: "2rem" }}>
           {[
             { icon: <FiMail size={22} />, label: "Email", value: "hello@aanyamehta.com", href: "mailto:hello@aanyamehta.com" },
@@ -138,19 +138,12 @@ export default function ContactPage() {
               href={card.href}
               target={card.href.startsWith("http") ? "_blank" : undefined}
               rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="contact-card-link"
               style={{
                 display: "flex", flexDirection: "column", gap: "0.8rem",
                 padding: "2rem", border: "1px solid rgba(201,169,110,0.2)",
                 textDecoration: "none",
-                transition: "border-color 0.3s, background 0.3s",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,169,110,0.6)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(201,169,110,0.05)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,169,110,0.2)";
-                (e.currentTarget as HTMLElement).style.background = "transparent";
+                transition: "all 0.3s ease",
               }}
             >
               <span style={{ color: "#C9A96E" }}>{card.icon}</span>
