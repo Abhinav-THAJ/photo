@@ -190,6 +190,25 @@ body {
   width: 100%;
 }
 
+/* =================== NAVBAR RESPONSIVE FIX =================== */
+.nav-desktop-links {
+  display: flex;
+}
+
+.nav-mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-desktop-links {
+    display: none !important;
+  }
+  
+  .nav-mobile-toggle {
+    display: flex !important;
+  }
+}
+
 /* =================== SCROLL PROGRESS =================== */
 .scroll-progress {
   position: fixed;
